@@ -8,6 +8,10 @@
       "florilegio@personal": {
         "installation_mode": "normal_installed",
         "install_url": "https://github.com/guille/florilegio/releases/latest/download/florilegio.xpi"
+      },
+      "reveal-article@guillerg.dev": {
+        "installation_mode": "normal_installed",
+        "install_url": "https://github.com/guille/firefox-reveal-article/releases/latest/download/reveal-article.xpi"
       }
     }
   }
