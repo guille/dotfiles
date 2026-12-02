@@ -14,4 +14,6 @@ module_name=rex
 mkdir -p ~/.config/rex
 
 infoprint "[$module_name] creating dotfiles symlinks..."
-ln -sf "${SCRIPT_BASE_DIR}/$module_name/init.lua" ~/.config/rex/init.lua
+for f in init.lua open_path.lua; do
+	ln -sf "${SCRIPT_BASE_DIR}/$module_name/$f" ~/.config/rex/$f
+done
