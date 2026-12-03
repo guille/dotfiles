@@ -20,5 +20,6 @@ ln -sf "${SCRIPT_BASE_DIR}/$module_name/cli.json" ~/.config/opencode/cli.json
 ln -sf "${SCRIPT_BASE_DIR}/$module_name/opencode.json" ~/.config/opencode/opencode.json
 
 ln -sf "${SCRIPT_BASE_DIR}/$module_name/notify.ts" ~/.config/opencode/plugins/notify.ts
+ln -sf "${SCRIPT_BASE_DIR}/$module_name/sessions.ts" ~/.config/opencode/plugins/sessions.ts
 ln -sf "${SCRIPT_BASE_DIR}/$module_name/summarize.ts" ~/.config/opencode/plugins/summarize.ts
 ln -sf "${SCRIPT_BASE_DIR}/$module_name/trash.ts" ~/.config/opencode/plugins/trash.ts

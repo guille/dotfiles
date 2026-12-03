@@ -15,7 +15,7 @@ BRANCH=$(git -C "$DIR" branch --show-current 2>/dev/null)
 TITLE="${WHERE}${BRANCH:+/${BRANCH}}"
 
 case "$TYPE" in
-    auth_success | elicitation_complete | elicitation_response) exit 0 ;;
+    auth_success | elicitation_complete | elicitation_response | idle_prompt) exit 0 ;;
     permission_prompt | elicitation_dialog | elicitation_url_dialog | agent_needs_input) URGENCY=critical ;;
     *) URGENCY=normal ;;
 esac

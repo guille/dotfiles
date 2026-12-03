@@ -15,12 +15,12 @@ const NOTIFY_EVENTS = new Set([
  * an event requiring user attention is fired.
  *
  * Set `OPENCODE_NOTIFY_COMMAND` to the command to run.
- * The event type is passed as the `OPENCODE_EVENT` environment variable.
+ * The event type and session are passed as `OPENCODE_EVENT` and `OPENCODE_SESSION_ID`.
  *
  * Example:
  *   OPENCODE_NOTIFY_COMMAND="notify-send 'OpenCode' '$OPENCODE_EVENT'"
  */
-const DEFAULT_COMMAND = `notify-send -i org.gnome.Robots "OpenCode" "Waiting for user ($OPENCODE_EVENT)"`
+const DEFAULT_COMMAND = `notify-send -i org.gnome.Robots "OpenCode" "Waiting for user ($OPENCODE_EVENT)" -h "string:x-dunst-stack-tag:opencode-$OPENCODE_SESSION_ID"`
 
 export default {
   id: "notify",
@@ -29,9 +29,9 @@ export default {
     const controller = new AbortController()
 
     // fire-and-forget, never block OpenCode
-    const notify = (type: string) =>
+    const notify = (type: string, sessionID: string) =>
       spawn("sh", ["-c", command], {
-        env: { ...process.env, OPENCODE_EVENT: type },
+        env: { ...process.env, OPENCODE_EVENT: type, OPENCODE_SESSION_ID: sessionID },
         stdio: "ignore",
         detached: true,
       })
@@ -48,7 +48,7 @@ export default {
           if (session.parentID) continue
         }
 
-        notify(event.type)
+        notify(event.type, event.type === "form.created" ? event.data.form.sessionID : event.data.sessionID)
       }
     }
 
