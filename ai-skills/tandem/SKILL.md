@@ -19,6 +19,8 @@ constraints and preferences, the relevant repos, files and findings so far, and 
 wants to see the plan before implementation. Tell it to load the `tandem` skill. Ask for its own
 plan **before** sharing yours.
 
+Split facts, duplicate judgement: assign the questions that have one factual, verifiable answer to avoid needlessly duplicating work, and keep independence for the ones that have many.
+
 If the user didn't say whether to run the plan by them, ask them now.
 
 ## 1. Plan independently

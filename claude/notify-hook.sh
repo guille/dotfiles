@@ -8,6 +8,9 @@ TYPE=$(echo "$input"       | jq -r '.notification_type // ""')
 MESSAGE=$(echo "$input"    | jq -r '.message // "Claude needs your attention"')
 DIR=$(echo "$input"        | jq -r '.cwd // ""')
 
+# AskUserQuestion comes through as a bare permission prompt.
+[ "$MESSAGE" = "Claude needs your permission" ] && MESSAGE="Claude has a question for you"
+
 WHERE=$(basename "$(git -C "$DIR" rev-parse --path-format=absolute --git-common-dir 2>/dev/null | sed 's#/\.git/\?$##; s#\.git/\?$##')" 2>/dev/null)
 [ -z "$WHERE" ] && WHERE=$(basename "$DIR")
 BRANCH=$(git -C "$DIR" branch --show-current 2>/dev/null)
