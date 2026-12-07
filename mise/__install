@@ -145,6 +145,7 @@ bootstrap_mise() {
 
 	if is_personal_or_hybrid; then
 		mise use --global go:go.guillerg.dev/arca/cmd/arca-sync@latest
+		mise use --global go:go.guillerg.dev/arca/cmd/arc@latest
 	fi
 
 	if is_work_or_hybrid; then
