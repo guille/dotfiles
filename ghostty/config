@@ -54,6 +54,7 @@ split-inherit-working-directory = true
 tab-inherit-working-directory = true
 window-inherit-working-directory = false
 cursor-click-to-move = false
+quit-after-last-window-closed = false
 
 ##
 # Keybinds
