@@ -194,6 +194,7 @@ gitignore "mise.local.toml"
 
 if [ ! -f "$module_name/mise.$(hostname).toml" ]; then
 	touch "$module_name/mise.$(hostname).toml"
+	mkdir -p "$XDG_CONFIG_HOME/mise"
 	ln -sf "${SCRIPT_BASE_DIR}/$module_name/mise.$(hostname).toml" "$XDG_CONFIG_HOME/mise/config.toml"
 	bootstrap_mise
 else
