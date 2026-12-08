@@ -5,6 +5,7 @@ hl.bind("SUPER + KP_Enter", hl.dsp.exec_cmd(config.terminal_window))
 hl.bind("SUPER + D", hl.dsp.exec_cmd(config.menu))
 hl.bind("SUPER + C", hl.dsp.exec_cmd("firefox"))
 hl.bind("SUPER + O", hl.dsp.exec_cmd("vaulter"))
+hl.bind("SUPER + B", hl.dsp.exec_cmd("sheeter"))
 hl.bind("SUPER + J", hl.dsp.exec_cmd("emoji --rofi"))
 -- ghostty windows belong to its service, not the exec'd PID, so an exec workspace rule can't place them
 hl.bind("SUPER + T", function()

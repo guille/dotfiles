@@ -1,0 +1,73 @@
+#!/usr/bin/env python3
+import os
+import subprocess
+import xml.etree.ElementTree as ET
+from urllib.parse import unquote, urlparse
+
+CONFIG_HOME = os.environ.get("XDG_CONFIG_HOME") or os.path.expanduser("~/.config")
+XCU = os.path.join(CONFIG_HOME, "libreoffice", "4", "user", "registrymodifications.xcu")
+
+ICONS = {
+    ".ods": "application-vnd.oasis.opendocument.spreadsheet",
+    ".fods": "application-vnd.oasis.opendocument.spreadsheet",
+    ".ots": "application-vnd.oasis.opendocument.spreadsheet-template",
+    ".xlsx": "application-vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+    ".xlsm": "application-vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+    ".xltx": "application-vnd.openxmlformats-officedocument.spreadsheetml.template",
+    ".xls": "application-vnd.ms-excel",
+    ".csv": "text-csv",
+    ".tsv": "text-csv",
+}
+FALLBACK_ICON = "x-office-spreadsheet"
+
+
+def attr(el, name):
+    # oor:* attributes are namespaced; match on the local name only
+    for k, v in el.attrib.items():
+        if k.rsplit("}", 1)[-1] == name:
+            return v
+
+
+order, items = {}, []
+for item in ET.parse(XCU).getroot().iter("item"):
+    path = attr(item, "path") or ""
+    if "['PickList']" not in path:
+        continue
+    for node in item.iter("node"):
+        name = attr(node, "name") or ""
+        if path.endswith("/OrderList") and name.isdigit():
+            val = node.find(".//value")
+            if val is not None and val.text:
+                order[int(name)] = val.text
+        elif path.endswith("/ItemList"):
+            items.append(name)
+
+# OrderList is most-recent-first; fall back to ItemList if it holds no URLs
+urls = [order[k] for k in sorted(order) if order[k].startswith("file://")] or items
+
+paths, seen = [], set()
+for u in urls:
+    p = unquote(urlparse(u).path)
+    ext = os.path.splitext(p)[1].lower()
+    if p not in seen and ext in ICONS and os.path.isfile(p):
+        seen.add(p)
+        paths.append(p)
+
+if not paths:
+    raise SystemExit("no recent spreadsheets found")
+
+home = os.path.expanduser("~")
+rows = []
+for p in paths:
+    label = "~" + p[len(home) :] if p.startswith(home + os.sep) else p
+    icon = ICONS.get(os.path.splitext(p)[1].lower(), FALLBACK_ICON)
+    rows.append(f"{label}\0icon\x1f{icon}")
+
+r = subprocess.run(
+    ["rofi", "-dmenu", "-p", "sheet", "-format", "i"],
+    input="\n".join(rows),
+    text=True,
+    capture_output=True,
+)
+if r.returncode == 0 and r.stdout.strip():
+    subprocess.Popen(["xdg-open", paths[int(r.stdout)]])
