@@ -45,6 +45,7 @@ fd
 fzf
 git
 git-delta
+github-cli
 htop
 jq
 lsof
