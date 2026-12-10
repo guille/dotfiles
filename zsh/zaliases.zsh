@@ -188,7 +188,7 @@ awsp() {
 }
 
 awsr() {
-	local region=$(echo "eu-west-1\nus-east-1" | fzf --query ${1:-""} -1 --bind=enter:replace-query+print-query)
+	local region=$(echo "eu-south-2\neu-west-1\nus-east-1" | fzf --query ${1:-""} -1 --bind=enter:replace-query+print-query)
 	if [ "$region" ]; then
 		export AWS_REGION="$region"
 	fi
