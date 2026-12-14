@@ -17,3 +17,6 @@ infoprint "[$module_name] creating dotfiles symlinks..."
 for f in init.lua open_path.lua; do
 	ln -sf "${SCRIPT_BASE_DIR}/$module_name/$f" ~/.config/rex/$f
 done
+
+touch "${SCRIPT_BASE_DIR}/$module_name/local.lua"
+ln -sf "${SCRIPT_BASE_DIR}/$module_name/local.lua" ~/.config/rex/local.lua

@@ -5,3 +5,6 @@ rex.set("resume.trust.nvim", {
 
 -- Pick a path from the scrollback and open it in nvim, on the client, or copy it.
 require("open_path")
+
+-- Machine-specific config, untracked.
+require("local")
