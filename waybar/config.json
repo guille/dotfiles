@@ -92,6 +92,7 @@
     },
     "network#vpn": {
         "interface": "snwl_ssltunnel",
+        "rfkill": false,
         "format": "<span color=\"#8fbcf1\">󰖂</span>",
         "format-disconnected": "",
         "tooltip-format": "VPN {ipaddr}"
