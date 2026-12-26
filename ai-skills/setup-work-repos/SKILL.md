@@ -16,9 +16,9 @@ this skill's base directory.
   local/                             untracked config shared by ALL worktrees
     mise.local.toml
   master/                            worktree for master
-    mise.local.toml -> ../local/mise.local.toml     (created by the hook)
+    mise.local.toml -> ~/work/<repo>/local/mise.local.toml     (absolute; created by the hook)
   feature/foo/                       worktree; dir mirrors the branch name
-    mise.local.toml -> ../../local/mise.local.toml
+    mise.local.toml -> ~/work/<repo>/local/mise.local.toml
 ```
 
 Worktree directories mirror branch names, so `feature/foo` is two levels
@@ -87,9 +87,8 @@ Missing hook, or worktrees created before it existed:
 ```bash
 install -m 755 <skill-dir>/scripts/post-checkout \
   ~/work/<repo>/.git/hooks/post-checkout
-# then, in each worktree, any checkout re-links:
-git -C ~/work/<repo>/<worktree> checkout HEAD -- . 2>/dev/null || \
-  git -C ~/work/<repo>/<worktree> checkout "$(git -C ~/work/<repo>/<worktree> branch --show-current)"
+# then run the hook in each worktree; it only creates the symlinks:
+(cd ~/work/<repo>/<worktree> && ~/work/<repo>/.git/hooks/post-checkout)
 ```
 
 ## Gotchas
