@@ -12,6 +12,10 @@ hl.bind("SUPER + T", function()
 	hl.dispatch(hl.dsp.focus({ workspace = 3 }))
 	hl.exec_cmd(config.terminal_window .. " -e zsh -ic nnn")
 end)
+hl.bind("XF86Calculator", function()
+	hl.dispatch(hl.dsp.focus({ workspace = 3 }))
+	hl.exec_cmd(config.terminal_window .. " -e zsh -ic calc")
+end)
 
 -- Clipboard
 hl.bind("SUPER + P",
