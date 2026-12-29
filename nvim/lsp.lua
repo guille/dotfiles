@@ -10,17 +10,6 @@ vim.lsp.enable('ruby_lsp')
 
 -- ═══════════════════ Python ═══════════════════
 
-vim.lsp.config('basedpyright', {
-	settings = {
-		basedpyright = {
-			analysis = {
-				useLibraryCodeForTypes = true,
-				autoImportCompletion = true,
-			},
-			disableOrganizeImports = true,
-		}
-	}
-})
 vim.lsp.config('ruff', {
 	init_options = {
 		settings = {
@@ -32,7 +21,7 @@ vim.lsp.config('ruff', {
 		}
 	}
 })
-vim.lsp.enable({ 'basedpyright', 'ruff' })
+vim.lsp.enable({ 'ruff' })
 
 -- ═════════════════════ Go ═════════════════════
 

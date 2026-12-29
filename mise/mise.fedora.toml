@@ -45,7 +45,6 @@ credential_command = 'gh auth token --hostname "$MISE_CREDENTIAL_HOST"'
 "npm:oxlint"                                                 = "latest"
 "npm:typescript"                                             = "latest"
 "npm:yaml-language-server"                                   = "latest"
-"pipx:basedpyright"                                          = "latest"
 "pipx:dmn-pty"                                               = { version = "latest", minimum_release_age = "0d" }
 "pipx:httpie"                                                = "latest"
 "pipx:magic-wormhole"                                        = "latest"

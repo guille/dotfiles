@@ -88,20 +88,6 @@
 		},
 		"pyright": {
 			"disabled": true
-		},
-		"basedpyright": {
-			"disabled": false,
-			"command": [
-				"basedpyright-langserver",
-				"--stdio"
-			],
-			"initialization": {
-				"basedpyright.analysis.typeCheckingMode": "standard"
-			},
-			"extensions": [
-				".py",
-				".pyi"
-			]
 		}
 	},
 }

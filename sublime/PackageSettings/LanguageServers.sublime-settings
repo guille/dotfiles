@@ -55,38 +55,17 @@
 		},
 		"selector": "source.python",
 	},
-	// https://docs.basedpyright.com/latest/configuration/language-server-settings/
-	"basedpyright": {
+	// https://docs.astral.sh/ty/reference/editor-settings/
+	"ty": {
 		"enabled": true,
 		"command": [
-			"basedpyright-langserver",
-			"--stdio"
+			"ty",
+			"server"
 		],
 		"disabled_capabilities": {
 			// Useful but can't do italics for types yet
 			"semanticTokensProvider": true,
 		},
-		"settings": {
-			// Ruff handles this
-			"basedpyright.disableOrganizeImports": true,
-			// ["openFilesOnly", "workspace"]
-			"basedpyright.analysis.diagnosticMode": "openFilesOnly",
-			// Automatically add common search paths like 'src'
-			"basedpyright.analysis.autoSearchPaths": true,
-			// Offer auto-import completions.
-			"basedpyright.analysis.autoImportCompletions": true,
-			// Use library implementations to extract type information when type stub is not present.
-			"basedpyright.analysis.useLibraryCodeForTypes": true,
-		},
-		"selector": "source.python",
-	},
-	// https://docs.astral.sh/ty/
-	"ty": {
-		"enabled": false,
-		"command": [
-			"ty",
-			"server"
-		],
 		"selector": "source.python",
 	},
 	// https://github.com/redhat-developer/yaml-language-server

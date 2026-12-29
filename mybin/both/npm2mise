@@ -5,7 +5,6 @@
 #     "tomli_w",
 # ]
 # ///
-# pyright: basic
 
 
 """Sync package.json scripts into mise.toml tasks."""
@@ -16,7 +15,7 @@ import warnings
 from pathlib import Path
 
 try:
-    import tomli_w  # pyright: ignore[reportMissingImports]
+    import tomli_w  # ty: ignore[import-not-found]
     import tomllib
 except ModuleNotFoundError:
     sys.exit("Error: 'tomli_w' is required")

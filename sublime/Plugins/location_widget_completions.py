@@ -1,5 +1,3 @@
-# pyright: basic
-
 """
 Auto Completion for Find in Files "Where:" field
 
@@ -273,7 +271,7 @@ class FindInFilesLocationCompletionListener(sublime_plugin.EventListener):
 
 
 class FindInFilesCommitLocationCompletionCommand(sublime_plugin.TextCommand):
-    def run(self, edit: sublime.Edit, type: LocationCompletionType, completion: str):  # pyright: ignore[reportIncompatibleMethodOverride]
+    def run(self, edit: sublime.Edit, type: LocationCompletionType, completion: str):
         sels = self.view.sel()
         if not sels:
             return

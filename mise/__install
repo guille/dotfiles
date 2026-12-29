@@ -109,7 +109,6 @@ bootstrap_mise() {
 
 	mise use --global python@latest
 	# uv and ruff are installed from system packages
-	mise use --global pipx:basedpyright
 	mise use --global pipx:dmn-pty
 	mise use --global pipx:httpie
 	mise use --global pipx:pgcli

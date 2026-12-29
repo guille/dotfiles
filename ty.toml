@@ -1,0 +1,7 @@
+[environment]
+python-version = "3.14"
+extra-paths = ["/opt/sublime_text/Lib/python314"]
+
+[rules]
+# Sublime dispatches run() with command-specific args
+incompatible-method-override = "ignore"
