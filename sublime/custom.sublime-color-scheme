@@ -27,7 +27,7 @@
 		"--greenish": "var(light_green)",
 		"--cyanish": "var(light_blue)",
 		"--bluish": "var(dark_blue)",
-		"--purplish": "var(be84ff)",
+		"--purplish": "var(purple)",
 		"--pinkish": "#ff8ad8",
 	},
 	"globals": {
